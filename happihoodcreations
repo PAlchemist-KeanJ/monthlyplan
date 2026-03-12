@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happihood Creations - Compare Plans</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @font-face {
+            font-family: 'DIN Next Light';
+            src: local('DIN Next LT Pro Light'), local('DINNextLTPro-Light'), local('DIN Next Light');
+            font-weight: 300;
+            font-style: normal;
+        }
+
+        :root {
+            --bg-main: #D5FAEA;
+            --green-bright: #2DE897;
+            --green-dark: #155120;
+            --purple-light: #E8D9EE;
+            --peach: #FDE6D3;
+            --cream: #FFF9F5;
+            --text-dark: #155120;
+        }
+
+        .dark {
+            --bg-main: #1a2e28;
+            --green-bright: #2DE897;
+            --green-dark: #2DE897;
+            --purple-light: #2a2435;
+            --peach: #3a2e24;
+            --cream: #1a1a1a;
+            --text-dark: #E0F2EC;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DIN Next Light', 'DIN Next LT Pro Light', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-main);
+            min-height: 100vh;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; padding-bottom: 100px; }
+
+        .header { position: relative; text-align: center; padding: 20px 0; }
+
+        .tagline {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: 500; font-size: 1.4rem; color: var(--green-dark);
+            font-style: italic; margin-bottom: 10px;
+        }
+
+        .header p { color: var(--text-dark); opacity: 0.8; }
+
+        .lang-switcher { display: flex; justify-content: center; gap: 6px; margin-top: 15px; }
+
+        .lang-btn {
+            width: 32px; height: 32px; border: 1.5px solid var(--green-dark);
+            background: transparent; color: var(--green-dark); font-size: 0.75rem;
+            font-weight: 500; cursor: pointer; border-radius: 8px; transition: all 0.3s ease;
+            font-family: inherit; display: flex; align-items: center; justify-content: center;
+        }
+        .lang-btn:hover { background: rgba(21, 81, 32, 0.1); }
+        .lang-btn.active { background: var(--green-dark); color: white; }
+        .dark .lang-btn { border-color: var(--green-bright); color: var(--green-bright); }
+        .dark .lang-btn.active { background: var(--green-bright); color: #1a2e28; }
+
+        .currency-converter {
+            background: var(--cream); border-radius: 20px; padding: 20px; margin: 20px 0; text-align: center;
+        }
+        .dark .currency-converter { background: rgba(0,0,0,0.2); }
+        .currency-title { font-weight: 600; font-size: 1rem; color: var(--green-dark); margin-bottom: 12px; }
+        .currency-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 10px; }
+        .currency-btn {
+            padding: 5px 12px; border: 1px solid var(--green-dark); background: transparent;
+            color: var(--green-dark); border-radius: 15px; font-family: inherit;
+            font-size: 0.75rem; font-weight: 500; cursor: pointer; transition: all 0.3s ease; text-align: center;
+        }
+        .currency-btn:hover { background: rgba(21, 81, 32, 0.1); }
+        .currency-btn.active { background: var(--green-bright); border-color: var(--green-dark); }
+        .dark .currency-btn { border-color: var(--green-bright); color: var(--green-bright); }
+        .dark .currency-btn.active { background: var(--green-bright); color: #1a2e28; }
+        .currency-note { font-size: 0.8rem; color: var(--green-dark); opacity: 0.7; }
+
+        /* Payment Toggle */
+        .payment-toggle {
+            display: flex; justify-content: center; align-items: center; gap: 12px;
+            margin: 15px 0; padding: 12px; background: var(--cream); border-radius: 16px;
+        }
+        .dark .payment-toggle { background: rgba(0,0,0,0.2); }
+        .payment-toggle label { font-size: 0.9rem; font-weight: 500; cursor: pointer; color: var(--text-dark); }
+        .payment-toggle label.active-label { color: var(--green-dark); font-weight: 700; }
+        .toggle-switch {
+            position: relative; width: 50px; height: 26px; background: #ccc; border-radius: 13px;
+            cursor: pointer; transition: background 0.3s;
+        }
+        .toggle-switch.active { background: var(--green-bright); }
+        .toggle-switch::after {
+            content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+            background: white; border-radius: 50%; transition: transform 0.3s;
+        }
+        .toggle-switch.active::after { transform: translateX(24px); }
+        .annual-badge {
+            background: #ff6b35; color: white; font-size: 0.7rem; padding: 2px 8px;
+            border-radius: 10px; font-weight: 600;
+        }
+
+        .tab-nav { display: flex; justify-content: center; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+        .tab-btn {
+            padding: 12px 24px; border: 2px solid var(--green-dark); background: transparent;
+            color: var(--green-dark); border-radius: 25px; font-family: inherit;
+            font-size: 1rem; font-weight: 500; cursor: pointer; transition: all 0.3s ease; text-align: center;
+        }
+        .tab-btn:hover { background: var(--peach); }
+        .tab-btn.active { background: var(--green-dark); color: white; }
+        .tab-btn.quiz-btn { background: var(--peach); border-color: #e67e22; color: #e67e22; text-decoration: none; }
+        .tab-btn.quiz-btn:hover { background: #e67e22; color: white; }
+
+        .filter-section { background: rgba(255,255,255,0.85); border-radius: 16px; padding: 20px; margin-bottom: 20px; display: none; }
+        .filter-section.active { display: block; }
+        .dark .filter-section { background: rgba(0,0,0,0.2); }
+        .filter-title { font-weight: 600; margin-bottom: 15px; color: var(--green-dark); }
+        .filter-options { display: flex; flex-wrap: wrap; gap: 10px; }
+        .filter-chip {
+            padding: 8px 16px; background: var(--peach); border: none; border-radius: 20px;
+            font-family: inherit; font-size: 0.9rem; cursor: pointer; transition: all 0.3s ease; text-align: center;
+        }
+        .filter-chip:hover, .filter-chip.active { background: var(--green-bright); }
+
+        .view-toggle { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+        .view-btn {
+            padding: 8px 16px; border: 1px solid var(--green-dark); background: transparent;
+            color: var(--green-dark); border-radius: 8px; font-size: 0.85rem;
+            cursor: pointer; transition: all 0.3s ease; text-align: center;
+        }
+        .view-btn.active { background: var(--green-dark); color: white; }
+
+        .plans-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 30px; }
+
+        .plan-card {
+            background: rgba(255,255,255,0.9); border-radius: 20px; padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative; overflow: hidden; cursor: pointer;
+        }
+        .dark .plan-card { background: rgba(40,40,40,0.9); }
+        .plan-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .plan-card.selected { border: 3px solid var(--green-bright); box-shadow: 0 0 0 3px rgba(45,232,151,0.3); }
+
+        .plan-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+
+        .plan-checkbox {
+            width: 24px; height: 24px; border: 2px solid var(--green-dark); border-radius: 6px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+            transition: all 0.3s ease; background: transparent;
+        }
+        .plan-card.selected .plan-checkbox { background: var(--green-bright); border-color: var(--green-bright); }
+        .plan-checkbox i { color: white; font-size: 12px; opacity: 0; transition: opacity 0.2s; }
+        .plan-card.selected .plan-checkbox i { opacity: 1; }
+
+        .plan-type-badge {
+            display: inline-block; padding: 4px 12px; border-radius: 12px;
+            font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .plan-type-badge.design { background: var(--peach); }
+        .plan-type-badge.marketing { background: var(--purple-light); }
+        .plan-type-badge.bundle { background: var(--green-bright); }
+
+        .plan-name { font-weight: 600; font-size: 1.5rem; color: var(--green-dark); margin-bottom: 5px; }
+        .plan-price { font-size: 1.8rem; font-weight: 700; color: var(--green-dark); margin-bottom: 5px; }
+        .plan-price .price-original { font-size: 1.1rem; text-decoration: line-through; opacity: 0.5; font-weight: 400; margin-right: 6px; }
+        .plan-price-annual { font-size: 0.9rem; color: #ff6b35; font-weight: 500; margin-bottom: 10px; line-height: 1.5; }
+        .plan-price-annual .price-original { text-decoration: line-through; opacity: 0.6; }
+        .plan-price-savings { font-size: 0.85rem; color: #ff6b35; font-weight: 600; margin-bottom: 8px; }
+
+        .plan-features { list-style: none; margin-bottom: 15px; }
+        .plan-features li {
+            padding: 7px 0; padding-left: 26px; position: relative; font-size: 0.95rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .dark .plan-features li { border-bottom-color: rgba(255,255,255,0.1); }
+        .plan-features li:last-child { border-bottom: none; }
+        .plan-features li::before { content: '✓'; position: absolute; left: 0; color: var(--green-dark); font-weight: bold; }
+
+        .plan-note {
+            background: var(--cream); border-radius: 10px; padding: 12px 14px;
+            font-size: 0.72rem; line-height: 1.5; color: var(--text-dark); opacity: 0.8;
+            margin-top: 10px; border-left: 3px solid var(--green-bright);
+        }
+        .dark .plan-note { background: rgba(0,0,0,0.2); }
+        .plan-note strong { color: var(--green-dark); }
+        .plan-note em { font-style: italic; opacity: 0.85; }
+
+        .bundle-breakdown { background: var(--cream); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+        .dark .bundle-breakdown { background: rgba(0,0,0,0.2); }
+        .bundle-breakdown h4 { font-size: 0.85rem; font-weight: 600; color: var(--green-dark); margin-bottom: 10px; }
+        .bundle-item { display: flex; justify-content: space-between; padding: 5px 0; font-size: 0.85rem; }
+        .bundle-total {
+            display: flex; justify-content: space-between; padding-top: 8px; margin-top: 8px;
+            border-top: 2px solid var(--green-dark); font-weight: 600;
+        }
+        .bundle-savings { color: #ff6b35; font-size: 0.8rem; font-weight: 600; margin-top: 4px; text-align: right; }
+
+        /* Comparison Table */
+        .comparison-section { display: none; margin-top: 30px; }
+        .comparison-section.active { display: block; }
+        .comparison-table-wrapper {
+            overflow-x: auto; background: rgba(255,255,255,0.9);
+            border-radius: 20px; padding: 20px; position: relative;
+        }
+        .dark .comparison-table-wrapper { background: rgba(40,40,40,0.9); }
+        .scroll-hint {
+            display: none; align-items: center; justify-content: center; gap: 8px;
+            padding: 10px; background: var(--peach); border-radius: 10px;
+            margin-bottom: 15px; font-size: 0.85rem; color: var(--green-dark);
+        }
+        .scroll-hint svg { width: 20px; height: 20px; animation: scrollHint 1.5s ease-in-out infinite; }
+        @keyframes scrollHint { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+        @media (max-width: 900px) { .scroll-hint { display: flex; } }
+        .comparison-table { width: 100%; border-collapse: collapse; min-width: 800px; }
+        .comparison-table th, .comparison-table td {
+            padding: 12px 15px; text-align: left; border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        .dark .comparison-table th, .dark .comparison-table td { border-bottom-color: rgba(255,255,255,0.1); }
+        .comparison-table th { background: var(--green-dark); color: white; font-weight: 500; position: sticky; top: 0; }
+        .comparison-table th:first-child { border-radius: 12px 0 0 0; position: sticky; left: 0; z-index: 3; }
+        .comparison-table th:last-child { border-radius: 0 12px 0 0; }
+        .comparison-table td:first-child { position: sticky; left: 0; background: rgba(255,255,255,0.95); z-index: 1; }
+        .dark .comparison-table td:first-child { background: rgba(40,40,40,0.95); }
+        .comparison-table tr:hover { background: rgba(45,232,151,0.1); }
+        .comparison-table tr:hover td:first-child { background: rgba(213,250,234,0.95); }
+        .dark .comparison-table tr:hover td:first-child { background: rgba(45,232,151,0.2); }
+        .comparison-table .feature-name { font-weight: 500; color: var(--green-dark); }
+        .comparison-table .check { color: var(--green-dark); font-weight: bold; }
+        .comparison-table .cross { color: #ccc; }
+
+        /* Floating Cart */
+        .floating-cart {
+            position: fixed; bottom: 0; left: 0; right: 0; background: var(--green-dark);
+            color: white; padding: 14px 20px; display: flex; align-items: center;
+            justify-content: space-between; z-index: 100; transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+        }
+        .floating-cart.visible { transform: translateY(0); }
+        .cart-info { display: flex; align-items: center; gap: 12px; }
+        .cart-count {
+            background: var(--green-bright); color: var(--green-dark); width: 28px; height: 28px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.9rem;
+        }
+        .cart-total { font-weight: 600; font-size: 1.1rem; }
+        .cart-checkout-btn {
+            background: var(--green-bright); color: var(--green-dark); border: none; padding: 10px 24px;
+            border-radius: 25px; font-family: inherit; font-size: 0.95rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s; text-align: center;
+        }
+        .cart-checkout-btn:hover { transform: scale(1.05); }
+
+        /* Checkout Modal */
+        .checkout-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200;
+            display: none; align-items: center; justify-content: center; padding: 20px;
+        }
+        .checkout-overlay.visible { display: flex; }
+        .checkout-modal {
+            background: var(--cream); border-radius: 24px; max-width: 520px; width: 100%;
+            max-height: 90vh; overflow-y: auto; padding: 30px; position: relative;
+        }
+        .dark .checkout-modal { background: #2a2e28; }
+        .checkout-close {
+            position: absolute; top: 15px; right: 15px; background: none; border: none;
+            font-size: 1.5rem; cursor: pointer; color: var(--text-dark); width: 36px; height: 36px;
+            display: flex; align-items: center; justify-content: center; border-radius: 50%;
+        }
+        .checkout-close:hover { background: rgba(0,0,0,0.1); }
+        .checkout-title { font-size: 1.4rem; font-weight: 700; color: var(--green-dark); margin-bottom: 20px; }
+        .checkout-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        .dark .checkout-item { border-bottom-color: rgba(255,255,255,0.1); }
+        .checkout-item-name { font-weight: 500; }
+        .checkout-item-type { font-size: 0.8rem; opacity: 0.7; }
+        .checkout-item-price { font-weight: 600; }
+        .checkout-item-remove {
+            background: none; border: none; color: #e74c3c; cursor: pointer;
+            font-size: 0.85rem; padding: 4px 8px; border-radius: 6px;
+        }
+        .checkout-item-remove:hover { background: rgba(231,76,60,0.1); }
+        .checkout-divider { height: 2px; background: var(--green-dark); margin: 15px 0; }
+        .checkout-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 0.95rem; }
+        .checkout-row.total { font-size: 1.2rem; font-weight: 700; color: var(--green-dark); padding: 12px 0; }
+        .checkout-row .discount { color: #ff6b35; }
+
+        .checkout-payment-section { margin-top: 20px; }
+        .checkout-payment-section h4 { font-size: 1rem; font-weight: 600; color: var(--green-dark); margin-bottom: 12px; }
+        .payment-option {
+            display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+            border: 2px solid rgba(0,0,0,0.1); border-radius: 14px; cursor: pointer;
+            margin-bottom: 10px; transition: all 0.3s;
+        }
+        .dark .payment-option { border-color: rgba(255,255,255,0.15); }
+        .payment-option:hover { border-color: var(--green-bright); }
+        .payment-option.selected-payment { border-color: var(--green-bright); background: rgba(45,232,151,0.08); }
+        .payment-option input[type="radio"] { accent-color: var(--green-bright); width: 18px; height: 18px; }
+        .payment-option-info { flex: 1; }
+        .payment-option-title { font-weight: 600; font-size: 0.95rem; }
+        .payment-option-desc { font-size: 0.8rem; opacity: 0.7; }
+        .payment-option-price { font-weight: 700; font-size: 1rem; color: var(--green-dark); white-space: nowrap; text-align: right; min-width: 80px; }
+
+        .paypal-btn {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            width: 100%; padding: 16px; background: #0070ba; color: white; border: none;
+            border-radius: 25px; font-family: inherit; font-size: 1.1rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s; margin-top: 15px;
+        }
+        .paypal-btn:hover { background: #005ea6; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,112,186,0.3); }
+        .paypal-btn i { font-size: 1.2rem; }
+
+        .checkout-note { font-size: 0.75rem; color: var(--text-dark); opacity: 0.6; text-align: center; margin-top: 12px; line-height: 1.4; }
+
+        /* Info Notes */
+        .info-notes {
+            background: var(--cream); border-radius: 16px; padding: 20px; margin: 20px 0;
+        }
+        .dark .info-notes { background: rgba(0,0,0,0.2); }
+        .info-notes h4 { font-weight: 600; color: var(--green-dark); margin-bottom: 12px; font-size: 1rem; }
+        .info-notes p { font-size: 0.85rem; line-height: 1.6; margin-bottom: 8px; color: var(--text-dark); }
+        .info-notes p:last-child { margin-bottom: 0; }
+        .info-notes .note-icon { margin-right: 6px; }
+
+        .quiz-link { text-align: center; margin: 30px 0; padding: 25px; background: var(--peach); border-radius: 20px; }
+        .quiz-link h3 { font-weight: 600; color: var(--green-dark); margin-bottom: 10px; }
+        .quiz-link p { margin-bottom: 15px; color: var(--text-dark); }
+        .quiz-link a {
+            display: inline-block; padding: 14px 30px; background: var(--green-dark); color: white;
+            text-decoration: none; border-radius: 25px; font-weight: 500; transition: all 0.3s ease;
+        }
+        .quiz-link a:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(21,81,32,0.3); }
+
+        @media (max-width: 768px) {
+            .plans-grid { grid-template-columns: 1fr; }
+            .tab-nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .tab-btn { width: 100%; padding: 10px 12px; font-size: 0.9rem; }
+            .currency-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+            .currency-btn { padding: 4px 8px; font-size: 0.7rem; }
+            .lang-switcher { gap: 8px; }
+            .lang-btn { width: 36px; height: 36px; }
+            .filter-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .filter-chip { text-align: center; padding: 10px 8px; font-size: 0.8rem; }
+            .view-toggle { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .view-btn { width: 100%; }
+            .floating-cart { flex-direction: column; gap: 10px; padding: 12px 16px; }
+            .cart-info { width: 100%; justify-content: space-between; }
+            .cart-checkout-btn { width: 100%; }
+            .checkout-modal { padding: 20px; margin: 10px; }
+            .payment-toggle { flex-wrap: wrap; gap: 8px; }
+        }
+        @media (max-width: 500px) {
+            .currency-buttons { grid-template-columns: repeat(3, 1fr); }
+            .filter-options { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 360px) {
+            .currency-buttons { grid-template-columns: repeat(3, 1fr); }
+            .currency-btn { padding: 4px 5px; font-size: 0.65rem; }
+            .tab-nav { grid-template-columns: 1fr 1fr; }
+            .tab-btn { padding: 8px 8px; font-size: 0.8rem; }
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <p class="tagline">Discover Your Perfect Partnership</p>
+            <p id="pageSubtitle">Find the perfect Design & Marketing plan for your business</p>
+            <div class="lang-switcher">
+                <button class="lang-btn active" onclick="setLanguage('en')">EN</button>
+                <button class="lang-btn" onclick="setLanguage('zh-TW')">繁</button>
+                <button class="lang-btn" onclick="setLanguage('zh-CN')">简</button>
+            </div>
+        </header>
+
+        <div class="currency-converter">
+            <div class="currency-title" id="currencyTitle">Convert Currency</div>
+            <div class="currency-buttons">
+                <button class="currency-btn active" onclick="changeCurrency('USD')">USD</button>
+                <button class="currency-btn" onclick="changeCurrency('HKD')">HKD</button>
+                <button class="currency-btn" onclick="changeCurrency('SGD')">SGD</button>
+                <button class="currency-btn" onclick="changeCurrency('TWD')">TWD</button>
+                <button class="currency-btn" onclick="changeCurrency('CNY')">CNY</button>
+                <button class="currency-btn" onclick="changeCurrency('GBP')">GBP</button>
+                <button class="currency-btn" onclick="changeCurrency('EUR')">EUR</button>
+            </div>
+            <div class="currency-note" id="currencyNote">Exchange rates updated daily via XE</div>
+        </div>
+
+        <!-- Payment Toggle -->
+        <div class="payment-toggle">
+            <label id="monthlyLabel" class="active-label" onclick="setPaymentType('monthly')">Monthly</label>
+            <div class="toggle-switch" id="paymentToggle" onclick="togglePayment()"></div>
+            <label id="annualLabel" onclick="setPaymentType('annual')">Annual</label>
+            <span class="annual-badge">Save 5%</span>
+        </div>
+
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="showTab('design')">Design Plans</button>
+            <button class="tab-btn" onclick="showTab('marketing')">Marketing Plans</button>
+            <button class="tab-btn" onclick="showTab('bundles')">Bundle Deals</button>
+            <a href="https://happihood-creations.com/monthly-plan-survey#survey" target="_blank" class="tab-btn quiz-btn">Take a Survey</a>
+        </div>
+
+        <div class="view-toggle">
+            <button class="view-btn active" onclick="setView('grid')">Grid View</button>
+            <button class="view-btn" onclick="setView('table')">Table View</button>
+        </div>
+
+        <div id="design-section" class="plans-section">
+            <div class="plans-grid" id="design-grid"></div>
+            <div class="plan-note" id="artworkNote"></div>
+            <div class="comparison-section" id="design-table"></div>
+        </div>
+
+        <div id="marketing-section" class="plans-section hidden">
+            <div class="plans-grid" id="marketing-grid"></div>
+            <div class="comparison-section" id="marketing-table"></div>
+        </div>
+
+        <div id="bundles-section" class="plans-section hidden">
+            <div class="filter-section active">
+                <div class="filter-title">Filter by Budget:</div>
+                <div class="filter-options" id="filterOptions"></div>
+            </div>
+            <div class="plans-grid" id="bundles-grid"></div>
+            <div class="plan-note" id="bundleArtworkNote"></div>
+            <div class="comparison-section" id="bundles-table"></div>
+        </div>
+
+        <!-- Info Notes -->
+        <div class="info-notes" id="infoNotes">
+            <h4><i class="fas fa-info-circle note-icon"></i> Membership Info</h4>
+            <p><strong>📋 Monthly Rollover:</strong> Unused artwork tasks automatically accumulate and carry forward to subsequent months within your subscription period.</p>
+            <p><strong>💳 Annual Upfront Membership:</strong> Members may draw on artwork tasks from future months within the prepaid annual term.</p>
+            <p><strong>📅 Monthly Membership:</strong> Once the artwork quota allocated up to the current month is fully used, members may either purchase additional artwork (our staff will contact you) / or upgrade to a higher plan / or wait for the coming month.</p>
+            <p><strong>💰 Annual Discount:</strong> Extra 5% off for annual upfront payment on all plans including bundles.</p>
+        </div>
+
+        <div class="quiz-link">
+            <h3>Not Sure Which Plan is Right for You?</h3>
+            <p>Take our quick 2-minute survey and get a personalized recommendation!</p>
+            <a href="https://happihood-creations.com/monthly-plan-survey#survey" target="_blank">Take the Survey →</a>
+        </div>
+    </div>
+
+    <!-- Floating Cart -->
+    <div class="floating-cart" id="floatingCart">
+        <div class="cart-info">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <div class="cart-count" id="cartCount">0</div>
+                <span id="cartLabel">plans selected</span>
+            </div>
+            <div class="cart-total" id="cartTotal">$0</div>
+        </div>
+        <button class="cart-checkout-btn" onclick="openCheckout()">
+            <i class="fas fa-shopping-cart"></i> Checkout
+        </button>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-overlay" id="checkoutOverlay">
+        <div class="checkout-modal">
+            <button class="checkout-close" onclick="closeCheckout()">×</button>
+            <h3 class="checkout-title"><i class="fas fa-receipt"></i> Order Summary</h3>
+            <div id="checkoutItems"></div>
+            <div class="checkout-divider"></div>
+            <div id="checkoutSummary"></div>
+            <div class="checkout-payment-section">
+                <h4 id="paymentSectionTitle">Choose Payment Plan</h4>
+                <div class="payment-option selected-payment" onclick="selectPaymentMethod('monthly-sub')" data-method="monthly-sub">
+                    <input type="radio" name="payment" value="monthly-sub" checked>
+                    <div class="payment-option-info">
+                        <div class="payment-option-title">Monthly Subscription</div>
+                        <div class="payment-option-desc">Auto-renewing monthly via PayPal</div>
+                    </div>
+                    <div class="payment-option-price" id="priceMonthSub"></div>
+                </div>
+                <div class="payment-option" onclick="selectPaymentMethod('annual-sub')" data-method="annual-sub">
+                    <input type="radio" name="payment" value="annual-sub">
+                    <div class="payment-option-info">
+                        <div class="payment-option-title">Annual Subscription</div>
+                        <div class="payment-option-desc">Auto-renewing yearly via PayPal · Save 5%</div>
+                    </div>
+                    <div class="payment-option-price" id="priceAnnualSub"></div>
+                </div>
+            </div>
+            <button class="paypal-btn" onclick="payWithPayPal()">
+                <i class="fab fa-paypal"></i> Pay with PayPal
+            </button>
+            <div class="checkout-note">Secure payment processed by PayPal. You will be redirected to PayPal to complete your payment.</div>
+        </div>
+    </div>
+
+    <script>
+        // Dark mode
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            if (e.matches) document.documentElement.classList.add('dark');
+            else document.documentElement.classList.remove('dark');
+        });
+
+        let currentLang = 'en';
+        let selectedCurrency = 'USD';
+        let paymentType = 'monthly'; // 'monthly' or 'annual'
+        let selectedPaymentMethod = 'monthly-sub';
+        let exchangeRates = { USD: 1, HKD: 7.8, SGD: 1.35, TWD: 32, CNY: 7.2, GBP: 0.79, EUR: 0.92 };
+        let cart = []; // { id, type, name, priceUSD }
+
+        const ANNUAL_DISCOUNT = 0.05;
+        const BUNDLE_DISCOUNT = 0.05;
+        const PAYPAL_EMAIL = 'jola@happihood.com';
+
+        const translations = {
+            en: {
+                pageSubtitle: 'Find the perfect Design & Marketing plan for your business',
+                currencyTitle: 'Convert Currency',
+                currencyNote: 'Exchange rates updated daily via XE',
+                designPlans: 'Design Plans', marketingPlans: 'Marketing Plans',
+                bundleDeals: 'Bundle Deals', takeQuiz: 'Take a Survey',
+                gridView: 'Grid View', tableView: 'Table View',
+                filterBudget: 'Filter by Budget:', allBundles: 'All Bundles',
+                notSure: 'Not Sure Which Plan is Right for You?',
+                takeQuizDesc: 'Take our quick 2-minute survey and get a personalized recommendation!',
+                takeQuizLink: 'Take the Survey →',
+                select: 'Select', selected: 'Selected',
+                included: 'Included:', month: '/month', year: '/year',
+                design: 'Design', marketing: 'Marketing', bundle: 'Bundle',
+                feature: 'Feature', price: 'Price', artwork: 'Artwork',
+                contract: 'Contract', revisions: 'Revisions',
+                socialPosts: 'Social Posts', stories: 'Stories',
+                monthlyReport: 'Monthly Report', brandConsult: 'Brand Consultation',
+                postTypes: 'Post Types', rollover: 'Rollover',
+                plan: 'Plan', type: 'Type', keyFeatures: 'Key Features', action: 'Action',
+                swipeHint: 'Swipe to see all plans', total: 'Total',
+                plansSelected: 'plans selected', checkout: 'Checkout',
+                orderSummary: 'Order Summary', annualSave: 'Save 5%',
+                monthly: 'Monthly', annual: 'Annual',
+                subtotal: 'Subtotal', annualDiscount: 'Annual Discount (5%)',
+                bundleDiscount: 'Bundle Discount (5%)',
+                perMonth: '/mo', perYear: '/yr',
+                memberInfo: 'Membership Info',
+                rolloverNote: 'Monthly Rollover: Unused artwork tasks automatically accumulate and carry forward to subsequent months within your subscription period.',
+                annualNote: 'Annual Upfront Membership: Members may draw on artwork tasks from future months within the prepaid annual term.',
+                monthlyNote: 'Monthly Membership: Once the artwork quota allocated up to the current month is fully used, members may either purchase additional artwork (our staff will contact you) / or upgrade to a higher plan / or wait for the coming month.',
+                annualDiscountNote: 'Annual Discount: Extra 5% off for annual upfront payment on all plans including bundles.',
+                avgPerMonth: 'avg',
+                saveAmount: 'Save {amt}',
+                bundleSavings: 'Bundle savings',
+                under500: 'Under {amt}',
+                range500_1000: '{lo} – {hi}',
+                range1000_2000: '{lo} – {hi}',
+                over2000: '{amt}+',
+                artworkNoteTitle: '*Artwork includes (but is not limited to):',
+                artworkIncludes: 'Web banners, posters, print advertisements, social media posts, image resizing, templates, photo retouching, business card revisions, packaging graphic updates, one (1) page of menu/leaflet/presentation deck, logo applications',
+                artworkExTitle: 'Exclusions (but is not limited to):',
+                artworkExcludes: 'Branding, logo design, production costs, gift set design, a complete leaflet / booklet and web development',
+                artworkDisclaimer: 'Please request a separate quotation for excluded items. Scope may be adjusted based on project needs and industry requirements.',
+            },
+            'zh-TW': {
+                pageSubtitle: '找到最適合您業務的設計與行銷方案',
+                currencyTitle: '轉換貨幣', currencyNote: '匯率每日透過XE更新',
+                designPlans: '設計方案', marketingPlans: '行銷方案',
+                bundleDeals: '組合優惠', takeQuiz: '參加問卷',
+                gridView: '網格檢視', tableView: '表格檢視',
+                filterBudget: '按預算篩選：', allBundles: '全部組合',
+                notSure: '不確定哪個方案適合您？',
+                takeQuizDesc: '參加我們2分鐘的快速問卷，獲得個人化推薦！',
+                takeQuizLink: '參加問卷 →',
+                select: '選擇', selected: '已選擇',
+                included: '包含：', month: '/月', year: '/年',
+                design: '設計', marketing: '行銷', bundle: '組合',
+                feature: '功能', price: '價格', artwork: '設計作品',
+                contract: '合約', revisions: '修改次數',
+                socialPosts: '社群貼文', stories: '限時動態',
+                monthlyReport: '每月報告', brandConsult: '品牌諮詢',
+                postTypes: '貼文類型', rollover: '累積',
+                plan: '方案', type: '類型', keyFeatures: '主要功能', action: '操作',
+                swipeHint: '滑動查看所有方案', total: '總計',
+                plansSelected: '個方案已選擇', checkout: '結帳',
+                orderSummary: '訂單摘要', annualSave: '省5%',
+                monthly: '每月', annual: '年繳',
+                subtotal: '小計', annualDiscount: '年繳折扣 (5%)',
+                bundleDiscount: '組合折扣 (5%)',
+                perMonth: '/月', perYear: '/年',
+                memberInfo: '會員資訊',
+                rolloverNote: '每月累積：未使用的設計任務會自動累積並結轉至訂閱期內的後續月份。',
+                annualNote: '年繳會員：會員可在預付年度期限內提前使用未來月份的設計任務。',
+                monthlyNote: '月繳會員：當前月份配額用完後，可以購買額外設計（我們的工作人員會與您聯繫）/ 或升級至更高方案 / 或等待下個月份。',
+                annualDiscountNote: '年繳折扣：年繳享額外5%折扣，適用於所有方案包括組合方案。',
+                avgPerMonth: '平均',
+                saveAmount: '節省 {amt}',
+                bundleSavings: '組合折扣節省',
+                under500: '{amt} 以下',
+                range500_1000: '{lo} – {hi}',
+                range1000_2000: '{lo} – {hi}',
+                over2000: '{amt}+',
+                artworkNoteTitle: '*設計作品包含（但不限於）：',
+                artworkIncludes: '網頁橫幅、海報、印刷廣告、社群媒體貼文、圖片尺寸調整、模板、照片修飾、名片修改、包裝圖形更新、一頁菜單/傳單/簡報、標誌應用',
+                artworkExTitle: '不包含項目（但不限於）：',
+                artworkExcludes: '品牌策劃、標誌設計、製作成本、禮盒設計、完整傳單/手冊及網站開發',
+                artworkDisclaimer: '如需排除項目，請另行索取報價。範圍可能根據項目需求和行業要求進行調整。',
+            },
+            'zh-CN': {
+                pageSubtitle: '找到最适合您业务的设计与营销方案',
+                currencyTitle: '转换货币', currencyNote: '汇率每日通过XE更新',
+                designPlans: '设计方案', marketingPlans: '营销方案',
+                bundleDeals: '组合优惠', takeQuiz: '参加问卷',
+                gridView: '网格视图', tableView: '表格视图',
+                filterBudget: '按预算筛选：', allBundles: '全部组合',
+                notSure: '不确定哪个方案适合您？',
+                takeQuizDesc: '参加我们2分钟的快速问卷，获得个性化推荐！',
+                takeQuizLink: '参加问卷 →',
+                select: '选择', selected: '已选择',
+                included: '包含：', month: '/月', year: '/年',
+                design: '设计', marketing: '营销', bundle: '组合',
+                feature: '功能', price: '价格', artwork: '设计作品',
+                contract: '合约', revisions: '修改次数',
+                socialPosts: '社交媒体帖子', stories: '限时动态',
+                monthlyReport: '每月报告', brandConsult: '品牌咨询',
+                postTypes: '帖子类型', rollover: '累积',
+                plan: '方案', type: '类型', keyFeatures: '主要功能', action: '操作',
+                swipeHint: '滑动查看所有方案', total: '总计',
+                plansSelected: '个方案已选择', checkout: '结账',
+                orderSummary: '订单摘要', annualSave: '省5%',
+                monthly: '每月', annual: '年付',
+                subtotal: '小计', annualDiscount: '年付折扣 (5%)',
+                bundleDiscount: '组合折扣 (5%)',
+                perMonth: '/月', perYear: '/年',
+                memberInfo: '会员信息',
+                rolloverNote: '每月累积：未使用的设计任务会自动累积并结转至订阅期内的后续月份。',
+                annualNote: '年付会员：会员可在预付年度期限内提前使用未来月份的设计任务。',
+                monthlyNote: '月付会员：当前月份配额用完后，可以购买额外设计（我们的工作人员会与您联系）/ 或升级至更高方案 / 或等待下个月份。',
+                annualDiscountNote: '年付折扣：年付享额外5%折扣，适用于所有方案包括组合方案。',
+                avgPerMonth: '平均',
+                saveAmount: '节省 {amt}',
+                bundleSavings: '组合折扣节省',
+                under500: '{amt} 以下',
+                range500_1000: '{lo} – {hi}',
+                range1000_2000: '{lo} – {hi}',
+                over2000: '{amt}+',
+                artworkNoteTitle: '*设计作品包含（但不限于）：',
+                artworkIncludes: '网页横幅、海报、印刷广告、社交媒体帖子、图片尺寸调整、模板、照片修饰、名片修改、包装图形更新、一页菜单/传单/演示文稿、标志应用',
+                artworkExTitle: '不包含项目（但不限于）：',
+                artworkExcludes: '品牌策划、标志设计、制作成本、礼盒设计、完整传单/手册及网站开发',
+                artworkDisclaimer: '如需排除项目，请另行索取报价。范围可能根据项目需求和行业要求进行调整。',
+            }
+        };
+
+        const designPlans = {
+            1: { name: 'Plan ①', price: 180, features_en: ['5 artwork per month', '12 months contract', 'Maximum 3 revisions per artwork', 'Monthly Rollover'] },
+            2: { name: 'Plan ②', price: 350, features_en: ['10 artwork per month', '12 months contract', 'Maximum 3 revisions per artwork', 'Monthly Rollover'] },
+            3: { name: 'Plan ③', price: 684, features_en: ['20 artwork per month', '12 months contract', 'Maximum 5 revisions per artwork', 'Monthly Brand Audit & Consultation', 'Monthly Rollover'] },
+            4: { name: 'Plan ④', price: 1036, features_en: ['30 artwork per month', '12 months contract', 'Unlimited revisions', 'Monthly Brand Audit & Consultation', 'Monthly Rollover'] }
+        };
+
+        const designFeatures = {
+            en: {
+                1: ['5 artwork* per month', '12 months contract', 'Maximum 3 revisions per artwork', 'Monthly Rollover'],
+                2: ['10 artwork* per month', '12 months contract', 'Maximum 3 revisions per artwork', 'Monthly Rollover'],
+                3: ['20 artwork* per month', '12 months contract', 'Maximum 5 revisions per artwork', 'Monthly Brand Audit & Consultation', 'Monthly Rollover'],
+                4: ['30 artwork* per month', '12 months contract', 'Unlimited revisions', 'Monthly Brand Audit & Consultation', 'Monthly Rollover']
+            },
+            'zh-TW': {
+                1: ['每月5件設計作品*', '12個月合約', '每件作品最多3次修改', '每月累積'],
+                2: ['每月10件設計作品*', '12個月合約', '每件作品最多3次修改', '每月累積'],
+                3: ['每月20件設計作品*', '12個月合約', '每件作品最多5次修改', '每月品牌審核與諮詢', '每月累積'],
+                4: ['每月30件設計作品*', '12個月合約', '無限次修改', '每月品牌審核與諮詢', '每月累積']
+            },
+            'zh-CN': {
+                1: ['每月5件设计作品*', '12个月合约', '每件作品最多3次修改', '每月累积'],
+                2: ['每月10件设计作品*', '12个月合约', '每件作品最多3次修改', '每月累积'],
+                3: ['每月20件设计作品*', '12个月合约', '每件作品最多5次修改', '每月品牌审核与咨询', '每月累积'],
+                4: ['每月30件设计作品*', '12个月合约', '无限次修改', '每月品牌审核与咨询', '每月累积']
+            }
+        };
+
+        const marketingPlans = {
+            A: { name: 'Plan A', price: 100, features_en: ['4 social media posts artwork & caption/month', '10 social media stories/month', 'Maximum 1 revision per post', 'Post type: Single image', 'Monthly Rollover'] },
+            B: { name: 'Plan B', price: 180, features_en: ['8 social media posts artwork & caption/month', '20 social media stories/month', 'Maximum 1 revision per post', 'Post type: Single image', 'Monthly Rollover'] },
+            C: { name: 'Plan C', price: 900, features_en: ['12 social media posts artwork & caption/month', '60 social media stories/month', 'Maximum 2 revisions per post', 'Monthly Report & Consultation', 'Post include: Single post / Carousel post / Motion graphic / Reel editing', 'Monthly Rollover'] },
+            D: { name: 'Plan D', price: 1780, features_en: ['24 social media posts artwork & caption/month', '60 social media stories/month', 'Maximum 2 revisions per post', 'Monthly Report & Consultation', 'Post include: Single post / Carousel post / Motion graphic / Reel editing', 'Monthly Rollover'] }
+        };
+
+        const marketingFeatures = {
+            en: {
+                A: ['4 social media posts artwork & caption/month', '10 social media stories/month', 'Maximum 1 revision per post', 'Post type: Single image', 'Monthly Rollover'],
+                B: ['8 social media posts artwork & caption/month', '20 social media stories/month', 'Maximum 1 revision per post', 'Post type: Single image', 'Monthly Rollover'],
+                C: ['12 social media posts artwork & caption/month', '60 social media stories/month', 'Maximum 2 revisions per post', 'Monthly Report & Consultation', 'Post include: Single post / Carousel post / Motion graphic / Reel editing', 'Monthly Rollover'],
+                D: ['24 social media posts artwork & caption/month', '60 social media stories/month', 'Maximum 2 revisions per post', 'Monthly Report & Consultation', 'Post include: Single post / Carousel post / Motion graphic / Reel editing', 'Monthly Rollover']
+            },
+            'zh-TW': {
+                A: ['每月4篇社群貼文設計與文案', '每月10則限時動態', '每篇貼文最多1次修改', '貼文類型：單圖', '每月累積'],
+                B: ['每月8篇社群貼文設計與文案', '每月20則限時動態', '每篇貼文最多1次修改', '貼文類型：單圖', '每月累積'],
+                C: ['每月12篇社群貼文設計與文案', '每月60則限時動態', '每篇貼文最多2次修改', '每月報告與諮詢', '貼文包含：單圖/輪播貼文/動態圖/短影片剪輯', '每月累積'],
+                D: ['每月24篇社群貼文設計與文案', '每月60則限時動態', '每篇貼文最多2次修改', '每月報告與諮詢', '貼文包含：單圖/輪播貼文/動態圖/短影片剪輯', '每月累積']
+            },
+            'zh-CN': {
+                A: ['每月4篇社交媒体帖子设计与文案', '每月10条限时动态', '每篇帖子最多1次修改', '帖子类型：单图', '每月累积'],
+                B: ['每月8篇社交媒体帖子设计与文案', '每月20条限时动态', '每篇帖子最多1次修改', '帖子类型：单图', '每月累积'],
+                C: ['每月12篇社交媒体帖子设计与文案', '每月60条限时动态', '每篇帖子最多2次修改', '每月报告与咨询', '帖子包含：单图/轮播帖子/动态图/短视频剪辑', '每月累积'],
+                D: ['每月24篇社交媒体帖子设计与文案', '每月60条限时动态', '每篇帖子最多2次修改', '每月报告与咨询', '帖子包含：单图/轮播帖子/动态图/短视频剪辑', '每月累积']
+            }
+        };
+
+        const bundlePrices = {
+            '1-A': 266, '1-B': 342, '1-C': 1026, '1-D': 1862,
+            '2-A': 427.5, '2-B': 503.5, '2-C': 1187.5, '2-D': 2023.5,
+            '3-A': 744.8, '3-B': 820.8, '3-C': 1504.8, '3-D': 2340.8,
+            '4-A': 1079.2, '4-B': 1155.2, '4-C': 1839.2, '4-D': 2675.2
+        };
+
+        const combinationTitles = {
+            '1-A': 'Lean Starter', '1-B': 'Growth Spark', '1-C': 'Visibility Boost', '1-D': 'Reach Maximizer',
+            '2-A': 'Creative Foundation', '2-B': 'Balanced Growth', '2-C': 'Momentum Builder', '2-D': 'Influence Plus',
+            '3-A': 'Brand Builder', '3-B': 'Best Value', '3-C': 'Scale Accelerator', '3-D': 'Power Suite',
+            '4-A': 'Design Elite', '4-B': 'Premium Blend', '4-C': 'Total Transformation', '4-D': 'Ultimate Suite'
+        };
+
+        let currentView = 'grid';
+        let currentTab = 'design';
+        let currentBudgetFilter = 'all';
+
+        // Currency
+        async function fetchExchangeRates() {
+            try {
+                const r = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
+                const d = await r.json();
+                exchangeRates = { USD:1, HKD:d.rates.HKD||7.8, SGD:d.rates.SGD||1.35, TWD:d.rates.TWD||32, CNY:d.rates.CNY||7.2, GBP:d.rates.GBP||0.79, EUR:d.rates.EUR||0.92 };
+            } catch(e) { console.log('Using fallback rates'); }
+        }
+
+        function getCurrencySymbol() {
+            return { USD:'$', HKD:'HK$', SGD:'S$', TWD:'NT$', CNY:'¥', GBP:'£', EUR:'€' }[selectedCurrency] || '$';
+        }
+
+        function convertAmount(usdAmount) {
+            return usdAmount * (exchangeRates[selectedCurrency] || 1);
+        }
+
+        function formatConverted(amount) {
+            const sym = getCurrencySymbol();
+            if (selectedCurrency === 'TWD' || selectedCurrency === 'HKD') return `${sym}${Math.round(amount).toLocaleString()}`;
+            if (amount === Math.floor(amount)) return `${sym}${amount.toLocaleString()}`;
+            return `${sym}${amount.toFixed(2).replace(/\.00$/, '')}`;
+        }
+
+        function formatPrice(usdAmount) {
+            const converted = convertAmount(usdAmount);
+            const suffix = translations[currentLang].month;
+            return formatConverted(converted) + suffix;
+        }
+
+        function formatPriceShort(usdAmount) {
+            return formatConverted(convertAmount(usdAmount));
+        }
+
+        function changeCurrency(currency) {
+            selectedCurrency = currency;
+            document.querySelectorAll('.currency-btn').forEach(b => b.classList.toggle('active', b.textContent === currency));
+            updateBudgetFilterLabels();
+            renderAllPlans();
+            updateCart();
+        }
+
+        function updateBudgetFilterLabels() {
+            const t = translations[currentLang];
+            const container = document.getElementById('filterOptions');
+            const thresholds = [
+                { key: 'all', label: t.allBundles },
+                { key: 'under500', label: t.under500.replace('{amt}', formatConverted(convertAmount(500))) },
+                { key: '500-1000', label: t.range500_1000.replace('{lo}', formatConverted(convertAmount(500))).replace('{hi}', formatConverted(convertAmount(1000))) },
+                { key: '1000-2000', label: t.range1000_2000.replace('{lo}', formatConverted(convertAmount(1000))).replace('{hi}', formatConverted(convertAmount(2000))) },
+                { key: 'over2000', label: t.over2000.replace('{amt}', formatConverted(convertAmount(2000))) }
+            ];
+            container.innerHTML = thresholds.map(th =>
+                `<button class="filter-chip ${currentBudgetFilter === th.key ? 'active' : ''}" onclick="filterBundles('${th.key}')">${th.label}</button>`
+            ).join('');
+        }
+
+        // Payment type
+        function togglePayment() {
+            paymentType = paymentType === 'monthly' ? 'annual' : 'monthly';
+            updatePaymentToggle();
+            renderAllPlans();
+            updateCart();
+        }
+        function setPaymentType(type) {
+            paymentType = type;
+            updatePaymentToggle();
+            renderAllPlans();
+            updateCart();
+        }
+        function updatePaymentToggle() {
+            const toggle = document.getElementById('paymentToggle');
+            const ml = document.getElementById('monthlyLabel');
+            const al = document.getElementById('annualLabel');
+            toggle.classList.toggle('active', paymentType === 'annual');
+            ml.classList.toggle('active-label', paymentType === 'monthly');
+            al.classList.toggle('active-label', paymentType === 'annual');
+        }
+
+        // Language
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            updateUIText();
+            updateBudgetFilterLabels();
+            renderAllPlans();
+            updateCart();
+        }
+
+        function updateUIText() {
+            const t = translations[currentLang];
+            document.getElementById('pageSubtitle').textContent = t.pageSubtitle;
+            document.getElementById('currencyTitle').textContent = t.currencyTitle;
+            document.getElementById('currencyNote').textContent = t.currencyNote;
+            const tabs = document.querySelectorAll('.tab-btn:not(.quiz-btn)');
+            if (tabs[0]) tabs[0].textContent = t.designPlans;
+            if (tabs[1]) tabs[1].textContent = t.marketingPlans;
+            if (tabs[2]) tabs[2].textContent = t.bundleDeals;
+            const quiz = document.querySelector('.tab-btn.quiz-btn');
+            if (quiz) quiz.textContent = t.takeQuiz;
+            const vb = document.querySelectorAll('.view-btn');
+            if (vb[0]) vb[0].textContent = t.gridView;
+            if (vb[1]) vb[1].textContent = t.tableView;
+            document.querySelector('.filter-title').textContent = t.filterBudget;
+            document.getElementById('monthlyLabel').textContent = t.monthly;
+            document.getElementById('annualLabel').textContent = t.annual;
+            const qs = document.querySelector('.quiz-link');
+            qs.querySelector('h3').textContent = t.notSure;
+            qs.querySelector('p').textContent = t.takeQuizDesc;
+            qs.querySelector('a').textContent = t.takeQuizLink;
+            // Info notes
+            const notes = document.getElementById('infoNotes');
+            notes.querySelector('h4').innerHTML = `<i class="fas fa-info-circle note-icon"></i> ${t.memberInfo}`;
+            const ps = notes.querySelectorAll('p');
+            ps[0].innerHTML = `<strong>📋</strong> ${t.rolloverNote}`;
+            ps[1].innerHTML = `<strong>💳</strong> ${t.annualNote}`;
+            ps[2].innerHTML = `<strong>📅</strong> ${t.monthlyNote}`;
+            ps[3].innerHTML = `<strong>💰</strong> ${t.annualDiscountNote}`;
+        }
+
+        // Cart
+        function isInCart(id) { return cart.some(c => c.id === id); }
+
+        function toggleCart(id, type, name, priceUSD) {
+            const idx = cart.findIndex(c => c.id === id);
+            if (idx >= 0) { cart.splice(idx, 1); }
+            else { cart.push({ id, type, name, priceUSD }); }
+            renderAllPlans();
+            updateCart();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            renderAllPlans();
+            updateCart();
+            renderCheckout();
+        }
+
+        function updateCart() {
+            const fc = document.getElementById('floatingCart');
+            const t = translations[currentLang];
+            if (cart.length === 0) { fc.classList.remove('visible'); return; }
+            fc.classList.add('visible');
+            document.getElementById('cartCount').textContent = cart.length;
+            document.getElementById('cartLabel').textContent = t.plansSelected;
+            let total = 0;
+            cart.forEach(item => { total += item.priceUSD; });
+            document.getElementById('cartTotal').textContent = formatConverted(convertAmount(total)) + t.month;
+        }
+
+        // Render
+        function renderDesignPlans() {
+            const t = translations[currentLang];
+            const feats = designFeatures[currentLang] || designFeatures.en;
+            const grid = document.getElementById('design-grid');
+            grid.innerHTML = Object.entries(designPlans).map(([key, plan]) => {
+                const sel = isInCart('d-' + key);
+                const origAnnual = plan.price * 12;
+                const discAnnual = plan.price * (1 - ANNUAL_DISCOUNT) * 12;
+                const annualSavings = origAnnual - discAnnual;
+                const annualAvgMo = plan.price * (1 - ANNUAL_DISCOUNT);
+                const annualLine = paymentType === 'annual'
+                    ? `<div class="plan-price-annual"><span class="price-original">${formatConverted(convertAmount(origAnnual))}</span> ${formatConverted(convertAmount(discAnnual))}${t.year} · ${t.avgPerMonth} ${formatConverted(convertAmount(annualAvgMo))}${t.month}<br>${t.saveAmount.replace('{amt}', formatConverted(convertAmount(annualSavings)))}</div>` : '';
+                return `
+                <div class="plan-card ${sel ? 'selected' : ''}" onclick="toggleCart('d-${key}','design','${t.design} ${plan.name}',${plan.price})">
+                    <div class="plan-card-header">
+                        <span class="plan-type-badge design">${t.design}</span>
+                        <div class="plan-checkbox"><i class="fas fa-check"></i></div>
+                    </div>
+                    <h3 class="plan-name">${plan.name}</h3>
+                    <div class="plan-price">${formatPrice(plan.price)}</div>
+                    ${annualLine}
+                    <ul class="plan-features">${feats[key].map(f => `<li>${f}</li>`).join('')}</ul>
+                </div>`;
+            }).join('');
+
+            // Shared artwork note below grid
+            document.getElementById('artworkNote').innerHTML = `<strong>${t.artworkNoteTitle}</strong><br>${t.artworkIncludes}<br><br><strong>${t.artworkExTitle}</strong><br>${t.artworkExcludes}<br><br><em>${t.artworkDisclaimer}</em>`;
+
+            // Table
+            const table = document.getElementById('design-table');
+            table.innerHTML = `<div class="comparison-table-wrapper">
+                <div class="scroll-hint"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>${t.swipeHint}</div>
+                <table class="comparison-table"><thead><tr><th>${t.feature}</th>${Object.values(designPlans).map(p => `<th>${p.name}</th>`).join('')}</tr></thead>
+                <tbody>
+                    <tr><td class="feature-name">${t.price}</td>${Object.values(designPlans).map(p => `<td><strong>${formatPrice(p.price)}</strong></td>`).join('')}</tr>
+                    <tr><td class="feature-name">${t.artwork}</td><td>5/mo</td><td>10/mo</td><td>20/mo</td><td>30/mo</td></tr>
+                    <tr><td class="feature-name">${t.contract}</td><td>12 mo</td><td>12 mo</td><td>12 mo</td><td>12 mo</td></tr>
+                    <tr><td class="feature-name">${t.revisions}</td><td>3 max</td><td>3 max</td><td>5 max</td><td>Unlimited</td></tr>
+                    <tr><td class="feature-name">${t.brandConsult}</td><td class="cross">✗</td><td class="cross">✗</td><td class="check">✓</td><td class="check">✓</td></tr>
+                    <tr><td class="feature-name">${t.rollover}</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                </tbody></table></div>`;
+        }
+
+        function renderMarketingPlans() {
+            const t = translations[currentLang];
+            const feats = marketingFeatures[currentLang] || marketingFeatures.en;
+            const grid = document.getElementById('marketing-grid');
+            grid.innerHTML = Object.entries(marketingPlans).map(([key, plan]) => {
+                const sel = isInCart('m-' + key);
+                const origAnnual = plan.price * 12;
+                const discAnnual = plan.price * (1 - ANNUAL_DISCOUNT) * 12;
+                const annualSavings = origAnnual - discAnnual;
+                const annualAvgMo = plan.price * (1 - ANNUAL_DISCOUNT);
+                const annualLine = paymentType === 'annual'
+                    ? `<div class="plan-price-annual"><span class="price-original">${formatConverted(convertAmount(origAnnual))}</span> ${formatConverted(convertAmount(discAnnual))}${t.year} · ${t.avgPerMonth} ${formatConverted(convertAmount(annualAvgMo))}${t.month}<br>${t.saveAmount.replace('{amt}', formatConverted(convertAmount(annualSavings)))}</div>` : '';
+                return `
+                <div class="plan-card ${sel ? 'selected' : ''}" onclick="toggleCart('m-${key}','marketing','${t.marketing} ${plan.name}',${plan.price})">
+                    <div class="plan-card-header">
+                        <span class="plan-type-badge marketing">${t.marketing}</span>
+                        <div class="plan-checkbox"><i class="fas fa-check"></i></div>
+                    </div>
+                    <h3 class="plan-name">${plan.name}</h3>
+                    <div class="plan-price">${formatPrice(plan.price)}</div>
+                    ${annualLine}
+                    <ul class="plan-features">${feats[key].map(f => `<li>${f}</li>`).join('')}</ul>
+                </div>`;
+            }).join('');
+
+            const table = document.getElementById('marketing-table');
+            table.innerHTML = `<div class="comparison-table-wrapper">
+                <div class="scroll-hint"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>${t.swipeHint}</div>
+                <table class="comparison-table"><thead><tr><th>${t.feature}</th>${Object.values(marketingPlans).map(p => `<th>${p.name}</th>`).join('')}</tr></thead>
+                <tbody>
+                    <tr><td class="feature-name">${t.price}</td>${Object.values(marketingPlans).map(p => `<td><strong>${formatPrice(p.price)}</strong></td>`).join('')}</tr>
+                    <tr><td class="feature-name">${t.socialPosts}</td><td>4/mo</td><td>8/mo</td><td>12/mo</td><td>24/mo</td></tr>
+                    <tr><td class="feature-name">${t.stories}</td><td>10/mo</td><td>20/mo</td><td>60/mo</td><td>60/mo</td></tr>
+                    <tr><td class="feature-name">${t.revisions}</td><td>1/post</td><td>1/post</td><td>2/post</td><td>2/post</td></tr>
+                    <tr><td class="feature-name">${t.monthlyReport}</td><td class="cross">✗</td><td class="cross">✗</td><td class="check">✓</td><td class="check">✓</td></tr>
+                    <tr><td class="feature-name">${t.postTypes}</td><td>Single image</td><td>Single image</td><td>Single / Carousel /<br>Motion graphic / Reel</td><td>Single / Carousel /<br>Motion graphic / Reel</td></tr>
+                    <tr><td class="feature-name">${t.rollover}</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                </tbody></table></div>`;
+        }
+
+        function renderBundles() {
+            const t = translations[currentLang];
+            const bundles = [];
+            Object.keys(designPlans).forEach(dKey => {
+                Object.keys(marketingPlans).forEach(mKey => {
+                    const comboKey = `${dKey}-${mKey}`;
+                    bundles.push({
+                        key: comboKey, title: combinationTitles[comboKey],
+                        designPlan: designPlans[dKey], designKey: dKey,
+                        marketingPlan: marketingPlans[mKey], marketingKey: mKey,
+                        total: bundlePrices[comboKey],
+                        originalTotal: designPlans[dKey].price + marketingPlans[mKey].price
+                    });
+                });
+            });
+
+            const filtered = bundles.filter(b => {
+                if (currentBudgetFilter === 'all') return true;
+                if (currentBudgetFilter === 'under500') return b.total < 500;
+                if (currentBudgetFilter === '500-1000') return b.total >= 500 && b.total < 1000;
+                if (currentBudgetFilter === '1000-2000') return b.total >= 1000 && b.total < 2000;
+                if (currentBudgetFilter === 'over2000') return b.total >= 2000;
+                return true;
+            });
+
+            const grid = document.getElementById('bundles-grid');
+            const dFeats = designFeatures[currentLang] || designFeatures.en;
+            const mFeats = marketingFeatures[currentLang] || marketingFeatures.en;
+
+            grid.innerHTML = filtered.map(b => {
+                const sel = isInCart('b-' + b.key);
+                const bundleSavings = b.originalTotal - b.total;
+
+                // Annual: original = no bundle + no annual discount; discounted = bundle + annual
+                const origAnnual = b.originalTotal * 12;
+                const discAnnual = b.total * (1 - ANNUAL_DISCOUNT) * 12;
+                const annualTotalSavings = origAnnual - discAnnual;
+                const annualAvgMo = b.total * (1 - ANNUAL_DISCOUNT);
+                const annualLine = paymentType === 'annual'
+                    ? `<div class="plan-price-annual"><span class="price-original">${formatConverted(convertAmount(origAnnual))}</span> ${formatConverted(convertAmount(discAnnual))}${t.year} · ${t.avgPerMonth} ${formatConverted(convertAmount(annualAvgMo))}${t.month}<br>${t.saveAmount.replace('{amt}', formatConverted(convertAmount(annualTotalSavings)))}</div>` : '';
+
+                // Merge features from both plans, deduplicating
+                const designFeatList = dFeats[b.designKey] || [];
+                const marketingFeatList = mFeats[b.marketingKey] || [];
+                const seen = new Set();
+                const combinedFeatures = [];
+                designFeatList.forEach(f => { const k = f.toLowerCase(); if (!seen.has(k)) { seen.add(k); combinedFeatures.push(f); } });
+                marketingFeatList.forEach(f => { const k = f.toLowerCase(); if (!seen.has(k)) { seen.add(k); combinedFeatures.push(f); } });
+
+                return `
+                <div class="plan-card ${sel ? 'selected' : ''}" onclick="toggleCart('b-${b.key}','bundle','${t.bundle}: ${b.title}',${b.total})">
+                    <div class="plan-card-header">
+                        <span class="plan-type-badge bundle">${t.bundle}</span>
+                        <div class="plan-checkbox"><i class="fas fa-check"></i></div>
+                    </div>
+                    <h3 class="plan-name">${b.title}</h3>
+                    <div class="plan-price"><span class="price-original">${formatConverted(convertAmount(b.originalTotal))}</span>${formatPrice(b.total)}</div>
+                    <div class="plan-price-savings">${t.bundleSavings}: -${formatPriceShort(bundleSavings)}${t.month}</div>
+                    ${annualLine}
+                    <div class="bundle-breakdown">
+                        <h4>${t.included}</h4>
+                        <div class="bundle-item"><span>${t.design} ${b.designPlan.name}</span><span>${formatPriceShort(b.designPlan.price)}</span></div>
+                        <div class="bundle-item"><span>${t.marketing} ${b.marketingPlan.name}</span><span>${formatPriceShort(b.marketingPlan.price)}</span></div>
+                        <div class="bundle-total"><span>${t.total}</span><span>${formatPrice(b.total)}</span></div>
+                        <div class="bundle-savings">${t.bundleSavings}: -${formatPriceShort(bundleSavings)}${t.month}</div>
+                    </div>
+                    <ul class="plan-features">${combinedFeatures.map(f => `<li>${f}</li>`).join('')}</ul>
+                </div>`;
+            }).join('');
+
+            // Bundles table
+            const table = document.getElementById('bundles-table');
+            if (filtered.length === 0) { table.innerHTML = '<p style="text-align:center;padding:20px;">No bundles match.</p>'; return; }
+            table.innerHTML = `<div class="comparison-table-wrapper">
+                <div class="scroll-hint"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>${t.swipeHint}</div>
+                <table class="comparison-table"><thead><tr><th>${t.bundle}</th><th>${t.design}</th><th>${t.marketing}</th><th>${t.price}</th></tr></thead>
+                <tbody>${filtered.map(b => `<tr><td class="feature-name">${b.title}</td><td>${b.designPlan.name} (${formatPriceShort(b.designPlan.price)})</td><td>${b.marketingPlan.name} (${formatPriceShort(b.marketingPlan.price)})</td><td><strong>${formatPrice(b.total)}</strong></td></tr>`).join('')}
+                </tbody></table></div>`;
+
+            // Shared artwork note below bundles
+            document.getElementById('bundleArtworkNote').innerHTML = `<strong>${t.artworkNoteTitle}</strong><br>${t.artworkIncludes}<br><br><strong>${t.artworkExTitle}</strong><br>${t.artworkExcludes}<br><br><em>${t.artworkDisclaimer}</em>`;
+        }
+
+        function renderAllPlans() { renderDesignPlans(); renderMarketingPlans(); renderBundles(); }
+
+        // Tabs & views
+        function showTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('.plans-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`${tab}-section`).classList.remove('hidden');
+            updateView();
+        }
+        function setView(view) {
+            currentView = view;
+            document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            updateView();
+        }
+        function updateView() {
+            ['design', 'marketing', 'bundles'].forEach(s => {
+                const g = document.getElementById(`${s}-grid`);
+                const tb = document.getElementById(`${s}-table`);
+                if (g && tb) {
+                    g.style.display = currentView === 'grid' ? 'grid' : 'none';
+                    tb.classList.toggle('active', currentView !== 'grid');
+                }
+            });
+        }
+        function filterBundles(filter) {
+            currentBudgetFilter = filter;
+            updateBudgetFilterLabels();
+            renderBundles();
+        }
+
+        // Checkout
+        function openCheckout() {
+            renderCheckout();
+            document.getElementById('checkoutOverlay').classList.add('visible');
+        }
+        function closeCheckout() { document.getElementById('checkoutOverlay').classList.remove('visible'); }
+
+        function getCheckoutPricing(method) {
+            let subtotalUSD = 0;
+            cart.forEach(item => { subtotalUSD += item.priceUSD; });
+
+            if (method === 'annual-sub') {
+                // Annual: 12 months with 5% off
+                const discountAmt = subtotalUSD * ANNUAL_DISCOUNT;
+                const monthlyAfterDiscount = subtotalUSD - discountAmt;
+                const yearlyTotal = monthlyAfterDiscount * 12;
+                return { subtotalUSD, discountAmt, finalTotal: yearlyTotal, period: 'year', months: 12, isAnnual: true };
+            } else {
+                // Monthly subscription: 1 month, no discount
+                return { subtotalUSD, discountAmt: 0, finalTotal: subtotalUSD, period: 'month', months: 1, isAnnual: false };
+            }
+        }
+
+        function renderCheckout() {
+            const t = translations[currentLang];
+            const itemsDiv = document.getElementById('checkoutItems');
+            const summaryDiv = document.getElementById('checkoutSummary');
+            const pricing = getCheckoutPricing(selectedPaymentMethod);
+
+            // Item list — always shows per-month price
+            itemsDiv.innerHTML = cart.map(item => {
+                return `<div class="checkout-item">
+                    <div><div class="checkout-item-name">${item.name}</div><div class="checkout-item-type">${item.type}</div></div>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <span class="checkout-item-price">${formatConverted(convertAmount(item.priceUSD))}${t.month}</span>
+                        <button class="checkout-item-remove" onclick="event.stopPropagation();removeFromCart('${item.id}')"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            // Summary section
+            const suffix = pricing.isAnnual ? t.year : t.month;
+            let html = '';
+            if (pricing.isAnnual) {
+                html += `<div class="checkout-row"><span>${t.subtotal} (12 × ${formatConverted(convertAmount(pricing.subtotalUSD))})</span><span>${formatConverted(convertAmount(pricing.subtotalUSD * 12))}</span></div>`;
+                html += `<div class="checkout-row"><span class="discount">${t.annualDiscount}</span><span class="discount">-${formatConverted(convertAmount(pricing.discountAmt * 12))}</span></div>`;
+            } else {
+                html += `<div class="checkout-row"><span>${t.subtotal} (1 mo)</span><span>${formatConverted(convertAmount(pricing.subtotalUSD))}</span></div>`;
+            }
+            html += `<div class="checkout-row total"><span>${t.total}</span><span>${formatConverted(convertAmount(pricing.finalTotal))}${suffix}</span></div>`;
+            summaryDiv.innerHTML = html;
+
+            // Update prices on each payment option card
+            document.getElementById('priceMonthSub').textContent = formatConverted(convertAmount(pricing.subtotalUSD)) + t.month;
+            const annualPricing = getCheckoutPricing('annual-sub');
+            document.getElementById('priceAnnualSub').textContent = formatConverted(convertAmount(annualPricing.finalTotal)) + t.year;
+            // Highlight active
+            document.querySelectorAll('.payment-option').forEach(o => {
+                const m = o.getAttribute('data-method');
+                o.classList.toggle('selected-payment', m === selectedPaymentMethod);
+                o.querySelector('input').checked = (m === selectedPaymentMethod);
+            });
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            renderCheckout();
+        }
+
+        function payWithPayPal() {
+            if (cart.length === 0) return;
+            const pricing = getCheckoutPricing(selectedPaymentMethod);
+            const itemName = cart.map(c => c.name).join(' + ');
+
+            const form = document.createElement('form');
+            form.action = 'https://www.paypal.com/cgi-bin/webscr';
+            form.method = 'POST';
+            form.target = '_blank';
+
+            let fields = {};
+
+            if (selectedPaymentMethod === 'monthly-sub') {
+                // Recurring monthly subscription
+                fields = {
+                    cmd: '_xclick-subscriptions',
+                    business: PAYPAL_EMAIL,
+                    item_name: itemName + ' (Monthly)',
+                    no_shipping: '1',
+                    currency_code: 'USD',
+                    a3: pricing.finalTotal.toFixed(2),
+                    p3: '1',
+                    t3: 'M',
+                    src: '1',
+                    sra: '1'
+                };
+            } else if (selectedPaymentMethod === 'annual-sub') {
+                // Recurring annual subscription (5% off)
+                fields = {
+                    cmd: '_xclick-subscriptions',
+                    business: PAYPAL_EMAIL,
+                    item_name: itemName + ' (Annual, 5% off)',
+                    no_shipping: '1',
+                    currency_code: 'USD',
+                    a3: pricing.finalTotal.toFixed(2),
+                    p3: '1',
+                    t3: 'Y',
+                    src: '1',
+                    sra: '1'
+                };
+            }
+
+            Object.entries(fields).forEach(([k, v]) => {
+                const input = document.createElement('input');
+                input.type = 'hidden'; input.name = k; input.value = v;
+                form.appendChild(input);
+            });
+
+            document.body.appendChild(form);
+            form.submit();
+            document.body.removeChild(form);
+        }
+
+        // Click outside checkout to close
+        document.getElementById('checkoutOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeCheckout();
+        });
+
+        async function init() {
+            await fetchExchangeRates();
+            updateBudgetFilterLabels();
+            renderAllPlans();
+            updateView();
+        }
+        init();
+    </script>
+</body>
+</html>
+
